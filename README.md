@@ -56,4 +56,4 @@ Mashruucan wwaxaa lagu dhisay Django, html , css, Bootstrap, iyo JavaScript.
 6.  Fur browser-kaaga oo booqo `http://127.0.0.1:8000/`.
 
 ---
-
+# demo : https://www.youtube.com/watch?v=1dV6Vu4RO04
