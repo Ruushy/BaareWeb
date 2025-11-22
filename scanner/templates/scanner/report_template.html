@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Warbixinta BaareWeb</title>
+    <style>
+        @page {
+            size: a4 portrait;
+            @frame content_frame {
+                left: 50pt; width: 500pt; top: 50pt; height: 692pt;
+            }
+            @frame footer_frame {
+                -pdf-frame-content: footer_content;
+                left: 50pt; width: 500pt; top: 772pt; height: 20pt;
+            }
+        }
+        body { font-family: "Helvetica", sans-serif; color: #333; font-size: 10pt; }
+        h1, h2, h3 { font-family: "Helvetica", sans-serif; color: #2c3e50; }
+        h1 { font-size: 24pt; text-align: center; margin-bottom: 0; }
+        h2 { font-size: 16pt; border-bottom: 1px solid #bdc3c7; padding-bottom: 5px; margin-top: 25px; }
+        h3 { font-size: 12pt; color: #34495e; margin-top: 20px; }
+        
+        /* Bogga Hore */
+        #cover-page { text-align: center; }
+        #cover-page h1 { margin-top: 150px; }
+        #cover-page .logo { font-size: 36pt; font-weight: bold; color: #0056b3; margin-bottom: 20px; }
+        #cover-page .url { font-size: 14pt; color: #7f8c8d; margin-top: 10px; }
+        #cover-page .date { font-size: 12pt; color: #7f8c8d; margin-top: 100px; }
+
+        /* Qaybaha kale */
+        .section { margin-top: 20px; }
+        .summary-box { background-color: #ecf0f1; border: 1px solid #bdc3c7; padding: 15px; border-radius: 5px; text-align: center; }
+        .summary-box .count { font-size: 28pt; font-weight: bold; color: #c0392b; }
+        .summary-box .text { font-size: 12pt; }
+        
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        td code { background-color: #ecf0f1; padding: 2px 4px; border-radius: 3px; }
+        
+        .vulnerable { color: #c0392b; font-weight: bold; }
+        .not-found { color: #27ae60; }
+
+        /* Lambarka Bogga */
+        #footer_content { text-align: right; font-size: 9pt; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <!-- Bogga Hore -->
+    <div id="cover-page">
+        <div class="logo">BaareWeb</div>
+        <h1>Warbixinta Baarista Amniga</h1>
+        <p class="url">{{ info.target_url }}</p>
+        <p class="date">Warbixin la soo saaray: {{ scan_date|date:"d M Y, H:i" }}</p>
+    </div>
+
+    <pdf:nextpage />
+
+    <!-- Soo Koobidda Natiijada -->
+    <h2>Soo Koobid Guud</h2>
+    <div class="summary-box">
+        {% if vulnerable_count > 0 %}
+            <div class="count">{{ vulnerable_count }}</div>
+            <div class="text">Nuglaansho Halis ah ayaa la Helay</div>
+        {% else %}
+            <div class="count" style="color: #27ae60;">0</div>
+            <div class="text">Lama Helin Nuglaansho Halis ah</div>
+        {% endif %}
+    </div>
+
+    <!-- Natiijada Baarista Amniga -->
+    {% if vuln_results %}
+    <h2>Natiijada Baarista Nuglaanshaha</h2>
+    <table>
+        <thead>
+            <tr><th>Nooca</th><th>Heerka</th><th>Faahfaahin</th></tr>
+        </thead>
+        <tbody>
+            {% for r in vuln_results %}
+            <tr>
+                <td>{{ r.type }}</td>
+                <td>
+                    {% if r.status == "Vulnerable" %}
+                        <span class="vulnerable">Vulnerable</span>
+                    {% else %}
+                        <span class="not-found">Not Found</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if r.status == "Vulnerable" %}
+                        URL: <a href="{{ r.url }}">{{ r.url|slice:":80" }}...</a>  
+
+                        Payload: <code>{{ r.payload }}</code>  
+
+                        Calaamad: <code>{{ r.indicator }}</code>
+                    {% else %}
+                        --
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+
+    <!-- Qaybaha kale ee warbixinta -->
+    {% if found_subdomains %}
+        <pdf:nextpage />
+        <h2>Subdomains-ka La Helay ({{ found_subdomains|length }})</h2>
+        <table>
+            <thead><tr><th>Subdomain</th><th>IP Address</th></tr></thead>
+            <tbody>
+                {% for s in found_subdomains %}
+                <tr><td><a href="http://{{ s.subdomain }}">{{ s.subdomain }}</a></td><td>{{ s.ip }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    {% if found_hidden_files %}
+        <pdf:nextpage />
+        <h2>Faylasha Qarsoon ee La Helay ({{ found_hidden_files|length }} )</h2>
+        <table>
+            <thead><tr><th>Path</th><th>Heerka (Status)</th></tr></thead>
+            <tbody>
+                {% for f in found_hidden_files %}
+                <tr><td><a href="{{ f.path }}">{{ f.path }}</a></td><td>{{ f.status }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+    <!-- Lambarka Bogga -->
+    <div id="footer_content">
+        Bogga <pdf:pagenumber />
+    </div>
+</body>
+</html>

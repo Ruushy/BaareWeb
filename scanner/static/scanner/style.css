@@ -1,0 +1,74 @@
+/* scanner/static/scanner/style.css */
+
+body {
+    background-color: #0d1117; /* GitHub Dark Background */
+    color: #c9d1d9; /* GitHub Dark Text */
+}
+
+.navbar {
+    background-color: #161b22;
+    border-bottom: 1px solid #30363d;
+}
+
+.form-control, .form-control:focus {
+    background-color: #0d1117;
+    color: #c9d1d9;
+    border: 1px solid #30363d;
+}
+
+.form-control::placeholder {
+    color: #8b949e;
+}
+
+.btn-primary {
+    background-color: #238636; /* GitHub Green */
+    border-color: #238636;
+}
+.btn-primary:hover {
+    background-color: #2ea043;
+    border-color: #2ea043;
+}
+
+.card {
+    background-color: #161b22;
+    border: 1px solid #30363d;
+}
+
+.card-header {
+    background-color: #0d1117;
+    border-bottom: 1px solid #30363d;
+}
+
+.list-group-item {
+    background-color: #161b22;
+    border-color: #30363d;
+    color: #c9d1d9;
+}
+
+.list-group-item a {
+    color: #58a6ff;
+    text-decoration: none;
+}
+.list-group-item a:hover {
+    text-decoration: underline;
+}
+
+.table {
+    color: #c9d1d9;
+}
+
+.table > :not(caption) > * > * {
+    background-color: #161b22;
+}
+
+.table-hover tbody tr:hover {
+    background-color: #0d1117;
+    color: #c9d1d9;
+}
+
+thead {
+    color: #8b949e;
+}
+
+.spinner-border { display: none; }
+.result-section { display: none; }
